@@ -29,6 +29,9 @@ const renderToString = (element: Child, options: RenderToStringOptions = {}): st
   element = prepareRoot(element)
   const res = element instanceof Promise ? element : (element?.toString() ?? '')
   if (typeof res !== 'string') {
+    if (res instanceof Promise) {
+      void res.catch(() => {})
+    }
     throw new Error('Async component is not supported in renderToString')
   }
   return res
